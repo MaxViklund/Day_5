@@ -12,3 +12,4 @@ c:\Users\maxim\CodeProjs\AoC_2025\Day_5\Day_5\obj\Debug\net9.0\refint\Day_5.dll
 c:\Users\maxim\CodeProjs\AoC_2025\Day_5\Day_5\obj\Debug\net9.0\Day_5.pdb
 c:\Users\maxim\CodeProjs\AoC_2025\Day_5\Day_5\obj\Debug\net9.0\Day_5.genruntimeconfig.cache
 c:\Users\maxim\CodeProjs\AoC_2025\Day_5\Day_5\obj\Debug\net9.0\ref\Day_5.dll
+c:\Users\maxim\CodeProjs\AoC_2025\Day_5\Day_5\obj\Debug\net9.0\Day_5.sourcelink.json

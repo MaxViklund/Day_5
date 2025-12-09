@@ -1,8 +1,10 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
+using System.Linq;
+using System.Collections.Generic;
+using System.Numerics;
 
-int nmbrOfFreshIngredients = 0;
-
-var fresh = Input.freshInput
+var ranges = Input.freshInput
     .Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
     .Select(l => l.Trim())
     .Select(line =>
@@ -14,26 +16,43 @@ var fresh = Input.freshInput
         {
             throw new FormatException($"Invalid range line: {line}");
         }
+        if (end < start) (start, end) = (end, start);
         return (Start: start, End: end);
     })
     .ToList();
 
-foreach (var ingredientLine in Input.ingredientInput
-    .Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
-    .Select(l => l.Trim()))
+ranges.Sort((a, b) =>
 {
-    if (!long.TryParse(ingredientLine, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ingredient))
+    var c = a.Start.CompareTo(b.Start);
+    return c != 0 ? c : a.End.CompareTo(b.End);
+});
+
+var merged = new List<(long Start, long End)>();
+foreach (var r in ranges)
+{
+    if (merged.Count == 0)
     {
-        Console.WriteLine($"Skipping invalid ingredient: {ingredientLine}");
+        merged.Add(r);
         continue;
     }
 
-    var isFresh = fresh.Any(range => ingredient >= range.Start && ingredient <= range.End);
-    Console.WriteLine($"Ingredient {ingredient} is fresh: {isFresh}");
-    if (isFresh)
+    var last = merged[^1];
+    // merge if overlapping or adjacent
+    if (r.Start <= last.End + 1)
     {
-        nmbrOfFreshIngredients++;
+        merged[^1] = (last.Start, Math.Max(last.End, r.End));
+    }
+    else
+    {
+        merged.Add(r);
     }
 }
-Console.WriteLine($"Number of fresh ingredients: {nmbrOfFreshIngredients}");
+
+BigInteger uniqueCount = 0;
+foreach (var m in merged)
+{
+    uniqueCount += (BigInteger)(m.End - m.Start) + 1;
+}
+
+Console.WriteLine($"Unique numbers covered by fresh ranges: {uniqueCount}");
 Console.ReadLine();
